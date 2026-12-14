@@ -1,0 +1,12 @@
+configuration                                            walk         jump     sit_hard     lie_down fall_forward   fall_slump band_dropped
+-------------------------------------------------------------------------------------------------------------------------------------------
+A  2019 as shipped (10 Hz poll, all defects)               0%           0%           0%           0%           3%           0%           0%
+B  2019 logic, range+gyro scale fixed, 10 Hz               0%           8%           0%           0%          45%           0%           0%
+C  2019 logic, defects fixed, 50 Hz                        0%           4%           0%           0%          31%           0%          23%
+D  2026 hard path only, 50 Hz                              0%           0%           0%           0%         100%           0%         100%
+E  2026 hard + soft path, 50 Hz                            0%           0%           0%      0%+  6%         100%      0%+ 74%         100%
+F  2026 hard + soft path, 25 Hz                            0%           0%           0%      0%+  6%         100%      0%+ 74%         100%
+G  2026 hard + soft path, 10 Hz                            0%           0%           0%      0%+  6%         100%      0%+ 74%     29%+ 71%
+
+cells: % FALL alerts, or %FALL+%POSSIBLE_FALL where the soft path fired.
+fall classes: fall_forward, fall_slump
