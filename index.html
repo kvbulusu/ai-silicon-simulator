@@ -2378,10 +2378,23 @@ function copyShareableURL() {
 // Load config from URL params
 function loadFromURL() {
     const params = new URLSearchParams(window.location.search);
-    if(!params.has('hw') && !params.has('freq')) return;
-    if(params.get('hw')) { $('sel-preset').value = params.get('hw'); loadPreset(); }
-    if(params.get('wt')) $('sel-wtype').value = params.get('wt');
-    if(params.get('mdl')) $('sel-model').value = params.get('mdl');
+    // Aliases used by the QR codes printed in the book (they cannot change after printing):
+    // ?preset=h100&highlight=tdp, ?preset=h100&highlight=memory, ?preset=llama70b,
+    // ?workload=agentic, ?tab=economics
+    const presetAlias = {llama70b: {hw: 'h100', mdl: 'llama3-70b'}};
+    let hw = params.get('hw') || params.get('preset');
+    let mdl = params.get('mdl');
+    if(presetAlias[hw]) { mdl = mdl || presetAlias[hw].mdl; hw = presetAlias[hw].hw; }
+    const wt = params.get('wt') || params.get('workload');
+    const tabMap = {performance:'perf', perf:'perf', analysis:'analysis', economics:'econ', econ:'econ',
+                    agentic:'agentic', compare:'compare', lab:'lab'};
+    const tab = tabMap[params.get('tab')] || (wt === 'agentic' ? 'agentic' : null);
+    const highlightMap = {tdp:'sld-tdp', memory:'sel-mem', clock:'sld-freq', batch:'sld-batch'};
+    const highlight = highlightMap[params.get('highlight')];
+    if(!hw && !params.has('freq') && !wt && !tab) return;
+    if(hw && HW_DB[hw]) { $('sel-preset').value = hw; loadPreset(); }
+    if(wt) $('sel-wtype').value = wt;
+    if(mdl) $('sel-model').value = mdl;
     if(params.get('node')) $('sel-node').value = params.get('node');
     if(params.get('pkg')) $('sel-pkg').value = params.get('pkg');
     if(params.get('mem')) $('sel-mem').value = params.get('mem');
@@ -2395,6 +2408,14 @@ function loadFromURL() {
     if(params.get('batch')) $('sld-batch').value = params.get('batch');
     if(params.get('fusion')) $('sld-fusion').value = params.get('fusion');
     runSim();
+    if(tab) showTab(tab);
+    if(highlight && $(highlight)) {
+        const el = $(highlight);
+        el.style.outline = '2px solid #f59e0b';
+        el.style.outlineOffset = '2px';
+        if(el.scrollIntoView) el.scrollIntoView({block:'center'});
+        setTimeout(() => { el.style.outline = ''; }, 6000);
+    }
 }
 
 // ============================================
