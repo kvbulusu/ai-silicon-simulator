@@ -88,6 +88,15 @@ Pre-configured scenarios from the book:
 | Agentic vs Traditional Inference | Ch. 14 | GPU utilization economics |
 | Custom Silicon Build vs Buy | Ch. 16 | NRE amortization, break-even |
 
+## 🧪 Hands-on Labs
+
+Case-study labs that run on a laptop (Python 3 + NumPy, plus a C compiler for one lab):
+
+| Lab | Topic |
+|---|---|
+| [`labs/edge-fall-detection`](labs/edge-fall-detection/) | Always-on edge AI: debugging a shipped wrist-band fall detector, a C port, battery budgets across five architectures, and when a tiny CNN is worth its energy |
+| [`labs/number-formats-ble`](labs/number-formats-ble/) | Number formats: a Bluetooth thermometer with the wrong exponent, IEEE 11073 FLOAT/SFLOAT, and block-scaled (MX-style) quantization |
+
 ## 🤝 Contributing
 
 We welcome contributions! See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.

@@ -1,0 +1,3 @@
+data/*.csv
+c/test_host
+__pycache__/
