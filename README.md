@@ -15,14 +15,14 @@ This simulator is the interactive companion tool for the book:
 **"Bridging AI and Silicon: A Practitioner's Guide"**
 by Kiran Bulusu
 
-The simulator brings to life the frameworks, calculations, and tradeoffs discussed in Chapters 8–16, allowing you to experiment with hardware configurations, workload types, and economic scenarios.
+The simulator brings to life the frameworks, calculations, and tradeoffs discussed throughout the book (most chapters from 2 to 18 have a simulator exercise), allowing you to experiment with hardware configurations, workload types, and economic scenarios.
 
 ## ✨ Features
 
 ### 🖥️ Hardware Coverage (2024–2026)
 - **NVIDIA**: A100, H100, H200 (HBM3e), B100/B200 (Blackwell, FP4 support)
-- **AMD**: MI300X, MI350
-- **Intel**: Gaudi 3
+- **AMD**: MI300X, MI355X (MI350 series)
+- **Intel**: Gaudi 2, Gaudi 3
 - **Edge AI**: Jetson Orin NX, Jetson AGX Orin, Cloud AI 100, Edge TPU
 - **AI PC/NPU**: Intel Core Ultra, AMD Ryzen AI, Snapdragon X Elite, Apple M4
 
@@ -35,7 +35,7 @@ The simulator brings to life the frameworks, calculations, and tradeoffs discuss
 - **Cloud vs On-Prem**: Interactive break-even visualizer
 
 ### 🎓 Educational Features
-- **Progressive Lab Exercises**: 7 hands-on problems across 5 chapters with solutions
+- **Progressive Lab Exercises**: 6 hands-on problems across 5 chapters with solutions
 - **Interactive Visualizations**: Roofline model, silicon thermal diagrams
 - **CODF Framework**: Integrated optimization decision tree
 - **Book Scenarios**: Pre-configured case studies from the book
@@ -53,7 +53,7 @@ The simulator brings to life the frameworks, calculations, and tradeoffs discuss
 
 ### For Students & Educators
 - Learn AI hardware tradeoffs hands-on
-- Visualize concepts from the book (Chapters 8–16)
+- Visualize concepts from the book (Chapters 2–18)
 - Complete chapter exercises interactively with built-in solutions
 
 ### For Practitioners & Engineers
@@ -83,10 +83,10 @@ Pre-configured scenarios from the book:
 |----------|---------|----------------|
 | H100 Cluster Power Analysis | Ch. 8 | Power draw, thermal behavior |
 | DVFS Power-Performance Tradeoff | Ch. 8 | Cubic power law, efficiency curves |
-| HBM3 vs HBM3e vs HBM4 | Ch. 10 | Memory bandwidth impact |
+| HBM3 vs HBM3e vs HBM4 | Ch. 4 | Memory bandwidth impact |
 | Memory vs Compute Bottleneck | Ch. 11 | Roofline model interpretation |
 | Agentic vs Traditional Inference | Ch. 14 | GPU utilization economics |
-| Custom Silicon Build vs Buy | Ch. 16 | NRE amortization, break-even |
+| Custom Silicon Build vs Buy | Ch. 18 | NRE amortization, break-even |
 
 ## 🧪 Hands-on Labs
 

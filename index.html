@@ -181,7 +181,7 @@ Explore trade-offs between <b style="color:#f4f4f5">silicon</b>, <b style="color
 <div class="banner-left">
 <h1>🔬 STCO Simulator v2</h1>
 <h2>📚 Interactive companion for "Bridging AI and Silicon" by Kiran Bulusu</h2>
-<p>Chapters 8–16 brought to life</p>
+<p>Companion to Chapters 2–18</p>
 </div>
 <div class="banner-right">
 <a href="https://github.com/kvbulusu/ai-silicon-simulator" class="gh-btn" target="_blank">⭐ Star on GitHub</a>
@@ -232,7 +232,7 @@ Explore trade-offs between <b style="color:#f4f4f5">silicon</b>, <b style="color
 <option value="aipc">💻 AI PC / NPU</option>
 <option value="moe">🔀 MoE Distributed (Network Bound)</option>
 </select>
-<div id="wtype-desc" style="font-size:8px;color:#52525b;margin-top:3px;line-height:1.4;">Memory-bound autoregressive decode. Batch serving, GPU ~90%.</div>
+<div id="wtype-desc" style="font-size:8px;color:#52525b;margin-top:3px;line-height:1.4;">Memory-bound autoregressive decode. Throughput is set by memory bandwidth; batching raises it.</div>
 </div>
 
 
@@ -253,7 +253,7 @@ Explore trade-offs between <b style="color:#f4f4f5">silicon</b>, <b style="color
 <optgroup label="Large (175B+)">
 <option value="llama3-405b">LLaMA 3.1 405B (810GB)</option>
 <option value="gpt35-scale">GPT-3.5 scale ~175B (350GB)</option>
-<option value="gpt4-scale">GPT-4 scale ~1.8T MoE (3.6TB)</option>
+<option value="gpt4-scale">GPT-4 scale ~1.8T MoE (reported, unconfirmed)</option>
 </optgroup>
 <optgroup label="Vision">
 <option value="llava-13b">LLaVA 13B (26GB)</option>
@@ -268,36 +268,36 @@ Explore trade-offs between <b style="color:#f4f4f5">silicon</b>, <b style="color
 <select id="sel-preset" onchange="loadPreset()" style="font-size:10px;margin-bottom:5px;">
 <option value="">— Custom —</option>
 <optgroup label="NVIDIA (2023-2025)">
-<option value="a100">A100 PCIe (7nm, 400W)</option>
+<option value="a100">A100 80GB PCIe (7nm, 300W)</option>
 <option value="h100">H100 SXM5 (5nm, 700W)</option>
 <option value="h200">H200 (5nm, 700W, 141GB)</option>
 <option value="b100">B100 (4nm, 700W, 192GB)</option>
-<option value="b200">B200 (4nm, 1000W, 192GB)</option>
-<option value="gb200">GB200 NVL72 (4nm, 1000W, 192GB/GPU)</option>
+<option value="b200">B200 (4nm, 1000W, 180GB)</option>
+<option value="gb200">GB200 NVL72 (per GPU, ~1200W, 186GB)</option>
 </optgroup>
 <optgroup label="AMD">
 <option value="mi300x">MI300X (5nm, 750W)</option>
-<option value="mi350">MI350 (3nm, 750W)</option>
+<option value="mi350">MI355X (3nm, 1400W, 288GB)</option>
 </optgroup>
 <optgroup label="Intel">
 <option value="gaudi2">Gaudi 2 (7nm, 600W, 96GB)</option>
-<option value="gaudi3">Gaudi 3 (5nm, 600W, 128GB)</option>
+<option value="gaudi3">Gaudi 3 OAM (5nm, 900W, 128GB)</option>
 </optgroup>
 <optgroup label="Google Cloud">
-<option value="tpu-v5p">TPU v5p (7nm, 250W, 95GB HBM)</option>
+<option value="tpu-v5p">TPU v5p (95GB HBM, cloud only)</option>
 </optgroup>
 <optgroup label="AWS">
-<option value="trainium2">Trainium2 (5nm, 500W, 96GB HBM3e)</option>
+<option value="trainium2">Trainium2 (96GB HBM, cloud only)</option>
 </optgroup>
 <optgroup label="Edge AI">
 <option value="jetson-orin-nx">Jetson Orin NX (25W)</option>
 <option value="jetson-agx-orin">Jetson AGX Orin (60W)</option>
 <option value="cloud-ai-100">Qualcomm Cloud AI 100 (75W)</option>
-<option value="edge-tpu">Google Edge TPU (4W)</option>
+<option value="edge-tpu">Google Edge TPU (2W)</option>
 </optgroup>
 <optgroup label="AI PC / NPU">
-<option value="core-ultra">Intel Core Ultra NPU</option>
-<option value="ryzen-ai">AMD Ryzen AI NPU</option>
+<option value="core-ultra">Intel Core Ultra (Meteor Lake) NPU</option>
+<option value="ryzen-ai">AMD Ryzen AI (Hawk Point) NPU</option>
 <option value="snapdragon-x">Snapdragon X Elite NPU</option>
 <option value="apple-m4">Apple M4 Neural Engine</option>
 </optgroup>
@@ -309,7 +309,7 @@ Explore trade-offs between <b style="color:#f4f4f5">silicon</b>, <b style="color
 <div><label style="font-size:8px;color:#52525b;">Node</label>
 <select id="sel-node" onchange="runSim()">
 <option value="2nm">2nm</option><option value="3nm">3nm</option><option value="4nm">4nm</option>
-<option value="5nm" selected>5nm</option><option value="7nm">7nm</option><option value="14nm">14nm</option>
+<option value="5nm" selected>5nm</option><option value="7nm">7nm</option><option value="8nm">8nm</option><option value="14nm">14nm</option>
 </select></div>
 <div><label style="font-size:8px;color:#52525b;">Packaging</label>
 <select id="sel-pkg" onchange="runSim()">
@@ -317,18 +317,21 @@ Explore trade-offs between <b style="color:#f4f4f5">silicon</b>, <b style="color
 </select></div>
 <div><label style="font-size:8px;color:#52525b;">Memory</label>
 <select id="sel-mem" onchange="runSim()">
-<option value="hbm4">HBM4 (3200)</option><option value="hbm3e" selected>HBM3e (4800)</option><option value="hbm3">HBM3 (3350)</option>
-<option value="hbm2e">HBM2e (2000)</option><option value="lpddr5">LPDDR5 (100)</option><option value="ddr5">DDR5 (80)</option>
+<option value="hbm4">HBM4 (2.0 TB/s/stack)</option><option value="hbm3e" selected>HBM3e (1.2 TB/s/stack)</option><option value="hbm3">HBM3 (0.8 TB/s/stack)</option>
+<option value="hbm2e">HBM2e (0.46 TB/s/stack)</option><option value="lpddr5">LPDDR5/5X</option><option value="lpddr4x">LPDDR4X</option><option value="ddr5">DDR5</option>
 </select></div>
 <div><label style="font-size:8px;color:#52525b;">Link</label>
 <select id="sel-link" onchange="runSim()">
 <option value="nvlink5">NVLink5 (900)</option><option value="nvlink4">NVLink4 (450)</option>
-<option value="ualink">UALink (400)</option><option value="pcie6" selected>PCIe6 (128)</option>
-<option value="pcie5">PCIe5 (64)</option><option value="usb">USB (5)</option>
+<option value="ualink">UALink (400)</option><option value="pcie6" selected>PCIe6 x16 (128)</option>
+<option value="pcie5">PCIe5 x16 (64)</option><option value="pcie4">PCIe4 x16 (32)</option>
+<option value="infinityfabric">AMD Infinity Fabric (448)</option><option value="ethernet">Gaudi RoCE Ethernet (600)</option>
+<option value="ici">Google ICI (600)</option><option value="neuronlink">AWS NeuronLink (1000)</option>
+<option value="usb">USB 3 (0.625)</option>
 </select></div>
 <div><label style="font-size:8px;color:#52525b;">Precision</label>
 <select id="sel-prec" onchange="runSim()">
-<option value="fp32">FP32</option><option value="fp16">FP16/BF16</option><option value="fp8" selected>FP8</option>
+<option value="fp32">TF32 (tensor)</option><option value="fp16">FP16/BF16</option><option value="fp8" selected>FP8</option>
 <option value="fp4">FP4/MXFP4</option><option value="int8">INT8</option><option value="int4">INT4</option>
 </select></div>
 <div><label style="font-size:8px;color:#52525b;">Cooling</label>
@@ -338,17 +341,17 @@ Explore trade-offs between <b style="color:#f4f4f5">silicon</b>, <b style="color
 </div>
 <!-- Sliders -->
 <div style="margin-top:6px;display:flex;flex-direction:column;gap:4px;">
-<div><div style="display:flex;justify-content:space-between;font-size:8px;color:#52525b;"><span>Clock (MHz) <span class="tooltip-wrap"><span class="tooltip-trigger">?</span><span class="tooltip-content">Core clock frequency. Power scales with V²f (cubic), performance scales linearly. Lowering clock saves power but reduces efficiency per watt. (Ch. 8 DVFS)</span></span></span><span id="lbl-freq" style="color:#8b5cf6;font-weight:700;">1400</span></div>
+<div><div style="display:flex;justify-content:space-between;font-size:8px;color:#52525b;"><span>Clock (MHz) <span class="tooltip-wrap"><span class="tooltip-trigger">?</span><span class="tooltip-content">Core clock frequency. Power scales with V²f; with voltage tracking clock that is roughly cubic, while performance scales linearly. Lowering clock saves power but reduces efficiency per watt. (Ch. 8 DVFS)</span></span></span><span id="lbl-freq" style="color:#8b5cf6;font-weight:700;">1400</span></div>
 <input type="range" id="sld-freq" min="200" max="2500" step="30" value="1400" oninput="runSim()"></div>
 <div><div style="display:flex;justify-content:space-between;font-size:8px;color:#52525b;"><span>TDP (W) <span class="tooltip-wrap"><span class="tooltip-trigger">?</span><span class="tooltip-content">Thermal Design Power: max sustained power the chip can dissipate. Real-world power varies with workload. Exceeding TDP causes thermal throttling. (Ch. 8)</span></span></span><span id="lbl-tdp" style="color:#ef4444;font-weight:700;">700</span></div>
 <input type="range" id="sld-tdp" min="50" max="2000" step="10" value="700" oninput="runSim()"></div>
 <div><div style="display:flex;justify-content:space-between;font-size:8px;color:#52525b;"><span>Cores</span><span id="lbl-cores" style="color:#22c55e;font-weight:700;">16896</span></div>
 <input type="range" id="sld-cores" min="64" max="32768" step="64" value="16896" oninput="runSim()"></div>
-<div><div style="display:flex;justify-content:space-between;font-size:8px;color:#52525b;"><span>Mem Cap (GB) <span class="tooltip-wrap"><span class="tooltip-trigger">?</span><span class="tooltip-content">Total memory capacity. Must fit model weights + KV cache. HBM is expensive (~$10/GB) but essential for large models. OOM = model won't run. (Ch. 10)</span></span></span><span id="lbl-memcap" style="color:#f59e0b;font-weight:700;">80</span></div>
+<div><div style="display:flex;justify-content:space-between;font-size:8px;color:#52525b;"><span>Mem Cap (GB) <span class="tooltip-wrap"><span class="tooltip-trigger">?</span><span class="tooltip-content">Total memory capacity. Must fit model weights + KV cache. HBM is expensive (~$10/GB) but essential for large models. OOM = model won't run. (Ch. 3)</span></span></span><span id="lbl-memcap" style="color:#f59e0b;font-weight:700;">80</span></div>
 <input type="range" id="sld-memcap" min="1" max="512" step="1" value="80" oninput="runSim()"></div>
-<div><div style="display:flex;justify-content:space-between;font-size:8px;color:#52525b;"><span>Batch Size <span class="tooltip-wrap"><span class="tooltip-trigger">?</span><span class="tooltip-content">Number of concurrent requests. Larger batch = higher throughput but more KV cache memory & higher latency. Decode: scales tokens/s linearly until memory-bound. (Ch. 11)</span></span></span><span id="lbl-batch" style="color:#ec4899;font-weight:700;">32</span></div>
+<div><div style="display:flex;justify-content:space-between;font-size:8px;color:#52525b;"><span>Batch Size <span class="tooltip-wrap"><span class="tooltip-trigger">?</span><span class="tooltip-content">Number of concurrent requests. Larger batch = higher throughput but more KV cache memory & higher latency. Decode: scales tokens/s linearly until memory-bound. (Ch. 14)</span></span></span><span id="lbl-batch" style="color:#ec4899;font-weight:700;">32</span></div>
 <input type="range" id="sld-batch" min="1" max="512" step="1" value="32" oninput="runSim()"></div>
-<div><div style="display:flex;justify-content:space-between;font-size:8px;color:#52525b;"><span>Compiler Fusion <span class="tooltip-wrap"><span class="tooltip-trigger">?</span><span class="tooltip-content">Kernel fusion optimization level. Fusing ops reduces memory round-trips, increasing effective arithmetic intensity. Critical for memory-bound workloads. (Ch. 11)</span></span></span><span id="lbl-fusion" style="color:#06b6d4;font-weight:700;">30%</span></div>
+<div><div style="display:flex;justify-content:space-between;font-size:8px;color:#52525b;"><span>Compiler Fusion <span class="tooltip-wrap"><span class="tooltip-trigger">?</span><span class="tooltip-content">Kernel fusion optimization level. Fusing ops reduces memory round-trips, increasing effective arithmetic intensity. Critical for memory-bound workloads. (Ch. 13)</span></span></span><span id="lbl-fusion" style="color:#06b6d4;font-weight:700;">30%</span></div>
 <input type="range" id="sld-fusion" min="0" max="100" step="5" value="30" oninput="runSim()"></div>
 </div>
 </div>
@@ -385,18 +388,18 @@ Explore trade-offs between <b style="color:#f4f4f5">silicon</b>, <b style="color
 <optgroup label="Case Studies">
 <option value="cs-h100-cluster">Ch.8: H100 Cluster Power Analysis</option>
 <option value="cs-dvfs">Ch.8: DVFS Power-Performance Tradeoff</option>
-<option value="cs-hbm-compare">Ch.10: HBM3 vs HBM3e vs HBM4</option>
+<option value="cs-hbm-compare">Ch.4: HBM3 vs HBM3e vs HBM4</option>
 <option value="cs-bottleneck">Ch.11: Memory vs Compute Bottleneck</option>
 <option value="cs-agentic">Ch.14: Agentic vs Traditional Inference</option>
-<option value="cs-buildvbuy">Ch.16: Custom Silicon Build vs Buy</option>
+<option value="cs-buildvbuy">Ch.18: Custom Silicon Build vs Buy</option>
 </optgroup>
 <optgroup label="Exercises">
 <option value="ex-dvfs">Ex 8.1: Explore DVFS Tradeoff</option>
 <option value="ex-iceberg">Ex 8.2: Power Iceberg for Your Facility</option>
-<option value="ex-memhier">Ex 10.1: Memory Hierarchy Optimization</option>
-<option value="ex-hbmcost">Ex 10.2: HBM vs DDR Cost-Performance</option>
+<option value="ex-memhier">Ex 4.1: Memory Hierarchy Optimization</option>
+<option value="ex-hbmcost">Ex 4.2: HBM Cost Divergence (H100 vs A100)</option>
 <option value="ex-workload">Ex 11.1: Determine Your Bottleneck</option>
-<option value="ex-agentic">Ex 11.2: Agentic vs Traditional Comparison</option>
+<option value="ex-agentic">Ex 14.1: Agentic vs Traditional Comparison</option>
 </optgroup>
 </select>
 <div id="case-desc" style="font-size:8px;color:#52525b;margin-top:3px;line-height:1.4;"></div>
@@ -494,31 +497,32 @@ Explore trade-offs between <b style="color:#f4f4f5">silicon</b>, <b style="color
 
 <!-- Chapter 8 -->
 <div class="lab-exercise">
-<h3>📘 Chapter 8: Power & Thermal Management</h3>
+<h3>📘 Chapter 8: The Power Iceberg</h3>
 
 <div class="exercise-card">
 <h4>Exercise 8.1: DVFS Trade-off Analysis</h4>
 <p><strong>Scenario:</strong> Your datacenter has limited cooling capacity (600W per GPU). The H100 default TDP is 700W.</p>
 <p><strong>Task:</strong></p>
 <ol>
-<li>Load the H100 preset</li>
+<li>Load the H100 preset with LLaMA 3 70B (decode)</li>
 <li>Reduce frequency from 1980 MHz to 1400 MHz</li>
-<li>Observe the TDP change</li>
+<li>Observe the power and tokens/s change</li>
 <li>Calculate the performance loss vs power savings</li>
 </ol>
 <p><strong>Question:</strong> What is the performance-per-watt improvement?</p>
-<button onclick="document.getElementById('sel-preset').value='h100';loadPreset();document.getElementById('sld-freq').value=1400;runSim();" class="action-btn">⚡ Load Configuration</button>
+<button onclick="document.getElementById('sel-preset').value='h100';document.getElementById('sel-model').value='llama3-70b';loadPreset();document.getElementById('sld-freq').value=1400;runSim();" class="action-btn">⚡ Load Configuration</button>
 <button onclick="toggleSolution('ex-8-1')" class="reveal-btn">💡 Show Solution</button>
 <div id="ex-8-1" class="solution" style="display:none;">
 <h5>Solution:</h5>
 <p><strong>Expected Results:</strong></p>
 <ul>
-<li>TDP: 700W → ~520W (26% reduction)</li>
-<li>Performance: 1979 TFLOPS → ~1400 TFLOPS (29% reduction)</li>
-<li>Perf/Watt: 2.83 → 2.69 TFLOPS/W (5% worse)</li>
+<li>Modelled power: ~310W → ~196W (−37%)</li>
+<li>Peak compute: 1,978 → 1,399 TFLOPS FP8 (−29%)</li>
+<li>Decode throughput: ~1,330 tokens/s → unchanged (memory-bound)</li>
+<li>Perf/Watt: 6.4 → 7.1 TFLOPS/W (+12%); tokens per joule +58%</li>
 </ul>
-<p><strong>Key Insight:</strong> DVFS follows cubic power law (P ∝ V²f). Frequency reduction saves power but hurts efficiency. This is the "DVFS trap" discussed in Chapter 8.</p>
-<p><strong>Better Approach:</strong> Keep frequency high, use power gating or reduce active cores instead.</p>
+<p><strong>Key Insight:</strong> With DVFS the supply voltage falls with the clock, so dynamic power (P ∝ CV²f) drops roughly with f³ while peak compute drops only linearly. For a memory-bound phase such as decode, the lower clock costs nothing: tokens/s is set by HBM bandwidth. Compute-bound phases (prefill, training) do lose throughput, but still gain energy efficiency.</p>
+<p><strong>Note:</strong> Absolute watts come from the simulator's teaching power model and sit below the 700W TDP for this memory-bound workload; use the ratios, not the absolute numbers.</p>
 </div>
 </div>
 
@@ -542,15 +546,15 @@ Explore trade-offs between <b style="color:#f4f4f5">silicon</b>, <b style="color
 <li>× 1.60 (PUE) = 1,331W at grid</li>
 </ul>
 <p><strong>8× GPU Cluster:</strong> 1,331W × 8 = 10.6 kW grid power</p>
-<p><strong>Annual Cost:</strong> 10.6 kW × 8,760 hrs × $0.12/kWh = <strong>$11,155/year</strong></p>
-<p><strong>Key Insight:</strong> Your 700W chip actually costs you 1.9× at the grid (1,331W). Improving PUE from 1.6 → 1.3 saves $2,600/year per 8-GPU cluster.</p>
+<p><strong>Annual Cost:</strong> 10.65 kW × 8,760 hrs × $0.12/kWh ≈ <strong>$11,190/year</strong></p>
+<p><strong>Key Insight:</strong> Your 700W chip actually costs you 1.9× at the grid (1,331W). Improving PUE from 1.6 → 1.3 saves about $2,100/year per 8-GPU cluster (6.65 kW × 0.3 × 8,760 h × $0.12).</p>
 </div>
 </div>
 </div>
 
 <!-- Chapter 4 -->
 <div class="lab-exercise">
-<h3>📘 Chapter 4: Memory Subsystems</h3>
+<h3>📘 Chapter 4: Memory Technologies</h3>
 
 <div class="exercise-card">
 <h4>Exercise 4.1: Memory Wall Diagnosis</h4>
@@ -558,7 +562,7 @@ Explore trade-offs between <b style="color:#f4f4f5">silicon</b>, <b style="color
 <p><strong>Task:</strong></p>
 <ol>
 <li>Load H100 + LLaMA 3 70B preset</li>
-<li>Check arithmetic intensity (should be ~0.12 for decode)</li>
+<li>Check arithmetic intensity (decode: tens of FLOP/byte, far below the ridge point)</li>
 <li>Identify the bottleneck</li>
 <li>Calculate theoretical speedup from HBM3 → HBM3e</li>
 </ol>
@@ -568,14 +572,14 @@ Explore trade-offs between <b style="color:#f4f4f5">silicon</b>, <b style="color
 <h5>Solution:</h5>
 <p><strong>Analysis:</strong></p>
 <ul>
-<li>Arithmetic Intensity: 0.12 (memory-bound decode phase)</li>
+<li>Arithmetic Intensity: ~55 FLOP/byte at batch 32, FP8 (memory-bound: H100 ridge ≈ 1,979 / 3.35 ≈ 590)</li>
 <li>Roofline: Well below compute ceiling, on memory BW line</li>
 <li>Bottleneck: HBM bandwidth (3.35 TB/s on H100)</li>
 </ul>
 <p><strong>Upgrade to H200 (HBM3e @ 4.8 TB/s):</strong></p>
 <ul>
-<li>Speedup: 4.8 / 3.35 = 1.43× (43% faster)</li>
-<li>Cost increase: ~18%</li>
+<li>Speedup: 4.8 / 3.35 = 1.43× (~1,330 → ~1,900 tokens/s in the simulator)</li>
+<li>Cost increase: ~20% ($30K vs $25K, simulator estimates)</li>
 <li>ROI: Excellent for memory-bound workloads</li>
 </ul>
 <p><strong>Key Insight:</strong> For inference decode (autoregressive), you're bottlenecked by memory bandwidth, not compute. This is the "Memory Wall" — upgrading compute (more cores) won't help, but faster memory will.</p>
@@ -588,12 +592,12 @@ Explore trade-offs between <b style="color:#f4f4f5">silicon</b>, <b style="color
 <h3>📘 Chapter 11: Workload Characterization</h3>
 
 <div class="exercise-card">
-<h4>Bottleneck Identification</h4>
+<h4>Exercise 11.1: Bottleneck Identification</h4>
 <p><strong>Scenario:</strong> You're comparing three workloads and need to identify bottlenecks.</p>
 <p><strong>Task:</strong> For each workload, identify the primary bottleneck:</p>
 <ol>
-<li>Training GPT-3 175B (Arithmetic Intensity: 120)</li>
-<li>Inference LLaMA 3 70B Decode (AI: 0.12)</li>
+<li>Training GPT-3 175B</li>
+<li>Inference LLaMA 3 70B Decode, batch 32</li>
 <li>Edge Inference on Jetson (5W power limit)</li>
 </ol>
 <button onclick="toggleSolution('ex-11-1')" class="reveal-btn">💡 Show Solution</button>
@@ -601,9 +605,9 @@ Explore trade-offs between <b style="color:#f4f4f5">silicon</b>, <b style="color
 <h5>Solution:</h5>
 <table class="solution-table">
 <tr><th>Workload</th><th>Arithmetic Intensity</th><th>Bottleneck</th><th>Optimization Priority</th></tr>
-<tr><td>Training GPT-3</td><td>120 (compute-bound)</td><td>🔴 Compute (TFLOPS)</td><td>Add cores, increase frequency, upgrade GPU</td></tr>
-<tr><td>Inference Decode</td><td>0.12 (memory-bound)</td><td>🔴 Memory Bandwidth</td><td>Upgrade to HBM3e/4, use FP8, reduce batch</td></tr>
-<tr><td>Edge Inference</td><td>0.2 (memory-bound)</td><td>🔴 Power Budget</td><td>Use INT8/INT4, aggressive quantization, DVFS</td></tr>
+<tr><td>Training GPT-3</td><td>~1,000+ FLOP/byte (large token batches reuse each weight)</td><td>🔴 Compute (TFLOPS)</td><td>Add cores, increase frequency, upgrade GPU</td></tr>
+<tr><td>Inference Decode</td><td>~55 FLOP/byte at batch 32, FP8 (H100 ridge ≈ 590)</td><td>🔴 Memory Bandwidth</td><td>Upgrade to HBM3e/4, FP8 weights, raise batch until the KV cache fills memory</td></tr>
+<tr><td>Edge Inference</td><td>~1–2 FLOP/byte at batch 1</td><td>🔴 Power Budget (and memory BW)</td><td>Use INT8/INT4, aggressive quantization, DVFS</td></tr>
 </table>
 <p><strong>Key Insight:</strong> Different workloads have different bottlenecks. Training needs compute; inference needs memory bandwidth; edge needs power efficiency. One-size-fits-all hardware is inefficient.</p>
 </div>
@@ -612,7 +616,7 @@ Explore trade-offs between <b style="color:#f4f4f5">silicon</b>, <b style="color
 
 <!-- Chapter 14 -->
 <div class="lab-exercise">
-<h3>📘 Chapter 14: Agentic AI</h3>
+<h3>📘 Chapter 14: Inference Optimization &amp; Serving (Agentic AI)</h3>
 
 <div class="exercise-card">
 <h4>Exercise 14.1: Agentic vs Traditional Economics</h4>
@@ -629,34 +633,36 @@ Explore trade-offs between <b style="color:#f4f4f5">silicon</b>, <b style="color
 <p><strong>Traditional Inference:</strong></p>
 <ul>
 <li>1M queries/day = 11.6 queries/sec</li>
-<li>At 1.2s/query: Need 11.6 × 1.2 = 13.9 ≈ 14 GPUs</li>
-<li>Cost: 14 × $4,200 = $58,800</li>
+<li>At 1.2s/query: Need 11.6 × 1.2 = 13.9 ≈ 14 GPUs (one query per GPU at a time, no batching, to keep the arithmetic simple)</li>
+<li>Cost: 14 × ~$25,000 (H100) ≈ $350,000</li>
 </ul>
-<p><strong>Agentic AI:</strong></p>
+<p><strong>Agentic AI, one dedicated GPU per running agent:</strong></p>
 <ul>
-<li>At 7.2s/query: Need 11.6 × 7.2 = 83.5 ≈ 84 GPUs</li>
-<li>But GPU utilization is only 21%, so effective: 84 / 0.21 = 400 GPUs worth of infrastructure</li>
-<li>Cost: 84 × $4,200 = $352,800</li>
+<li>At 7.2s/query: Need 11.6 × 7.2 = 83.5 ≈ 84 GPUs ≈ $2.1M (<strong>6×</strong>)</li>
+<li>In the simulator's phase model the GPU is busy only 1.5s of the 7.2s (21%); it idles during orchestration and tool calls</li>
 </ul>
-<p><strong>Cost Difference:</strong> $352,800 vs $58,800 = <strong>6× more expensive</strong></p>
-<p><strong>Key Insight:</strong> Agentic AI inverts datacenter economics. You need 4× more CPUs and your GPUs idle 79% of the time during orchestration/tool-calls. But you gain multi-step reasoning, planning, and tool use capabilities.</p>
-<p><strong>Tradeoff:</strong> 6× higher cost, 10× more capable. ROI depends on task value.</p>
+<p><strong>Agentic AI, GPUs pooled across agents:</strong></p>
+<ul>
+<li>If a shared serving tier handles the LLM calls of many concurrent agents: 84 × 0.21 ≈ 18 GPUs ≈ $450,000 (~1.3×)</li>
+<li>Plus CPU capacity for ~84 concurrent orchestration and tool-execution loops</li>
+</ul>
+<p><strong>Key Insight:</strong> Agentic cost depends on architecture. Pinning a GPU to each agent multiplies GPU spend by the idle time; pooling GPUs and scaling CPUs recovers most of it. The 21% figure comes from the simulator's assumed phase timings, not from measurement — measure your own traces.</p>
 </div>
 </div>
 </div>
 
 <!-- Chapter 18 -->
 <div class="lab-exercise">
-<h3>📘 Chapter 18: Custom Silicon</h3>
+<h3>📘 Chapter 18: Decision Frameworks — Build vs Buy</h3>
 
 <div class="exercise-card">
 <h4>Exercise 18.1: Build vs Buy Decision</h4>
-<p><strong>Scenario:</strong> You're a startup considering custom silicon for your AI accelerator product.</p>
-<p><strong>Given:</strong></p>
+<p><strong>Scenario:</strong> You run a large inference fleet and are considering custom silicon instead of buying more H100s.</p>
+<p><strong>Given (illustrative):</strong></p>
 <ul>
-<li>NRE (Silicon + Software): $80M</li>
-<li>Unit cost: $600 (custom) vs $4,200 (H100)</li>
-<li>Performance: 1.3× better than H100</li>
+<li>NRE (silicon + basic software stack): $80M</li>
+<li>Deployed unit cost: $5,000 (custom, incl. HBM, package, board) vs ~$25,000 (H100)</li>
+<li>Performance on your workload: 0.8× an H100 (typical for a first-generation part)</li>
 </ul>
 <p><strong>Task:</strong> Calculate break-even volume</p>
 <button onclick="toggleSolution('ex-16-1')" class="reveal-btn">💡 Show Solution</button>
@@ -664,24 +670,23 @@ Explore trade-offs between <b style="color:#f4f4f5">silicon</b>, <b style="color
 <h5>Solution:</h5>
 <p><strong>Calculation:</strong></p>
 <ul>
-<li>Savings per unit: $4,200 - $600 = $3,600</li>
-<li>Break-even volume: $80M / $3,600 = <strong>22,222 units</strong></li>
-<li>At 10K units/year → 2.2 years to break even</li>
+<li>Cost per H100-equivalent: $5,000 / 0.8 = $6,250</li>
+<li>Savings per H100-equivalent: $25,000 − $6,250 = $18,750</li>
+<li>Break-even: $80M / $18,750 ≈ <strong>4,270 H100-equivalents</strong> (~5,300 custom chips)</li>
 </ul>
 <p><strong>But wait — Software Risk:</strong></p>
 <ul>
-<li>NVIDIA has 15 years of CUDA ecosystem ($2B+ investment)</li>
-<li>Your $80M includes only basic software stack</li>
-<li>Customer adoption with immature software: ~25%</li>
-<li>Effective break-even: 22,222 / 0.25 = <strong>88,888 units</strong></li>
-<li>At 10K units/year → 8.9 years (most startups fail before this)</li>
+<li>CUDA has ~20 years of libraries, kernels and tooling behind it</li>
+<li>Your $80M covers only a basic stack; suppose only 25% of your workloads run well on it at launch</li>
+<li>Effective break-even: 4,270 / 0.25 ≈ <strong>17,000 H100-equivalents</strong></li>
+<li>And time: after a 2–3 year design cycle you compete with the GPU generation shipping then, not the H100</li>
 </ul>
 <p><strong>Decision:</strong></p>
 <ul>
-<li>✅ BUILD if: Volume > 100K/year, or willing to invest $200M+ in software</li>
-<li>❌ BUY if: Volume < 50K/year, need fast time-to-market</li>
+<li>✅ BUILD if: you will deploy tens of thousands of units on a stable, well-understood workload and can fund the software stack for years (the hyperscaler pattern: TPU, Trainium, MTIA)</li>
+<li>❌ BUY if: volumes are in the thousands, workloads change quickly, or time-to-market matters</li>
 </ul>
-<p><strong>Key Insight:</strong> Hardware cost is easy to calculate. Software ecosystem maturity is the hidden killer. This is why Groq, Graphcore, and others struggled despite superior silicon.</p>
+<p><strong>Key Insight:</strong> Hardware cost is easy to calculate. Software maturity and the moving performance target are the hidden killers; many accelerator startups struggled to win customers even with competitive silicon.</p>
 </div>
 </div>
 </div>
@@ -734,8 +739,8 @@ Configure hardware and workload above to see analysis.
 </div><!-- end app -->
 
 <script>
-const HW_DB = {"h100": {"name": "NVIDIA H100 SXM5", "node": "5nm", "pkg": "2.5d", "freq": 1980, "tdp": 700, "memType": "hbm3", "memBW": 3350, "memCap": 80, "cores": 16896, "interconnect": "nvlink4", "precision": "fp8", "cooling": "liquid", "category": "datacenter", "year": 2023, "costEst": 25000}, "h200": {"name": "NVIDIA H200", "node": "5nm", "pkg": "2.5d", "freq": 1980, "tdp": 700, "memType": "hbm3e", "memBW": 4800, "memCap": 141, "cores": 16896, "interconnect": "nvlink4", "precision": "fp8", "cooling": "liquid", "category": "datacenter", "year": 2024, "costEst": 30000}, "b100": {"name": "NVIDIA B100", "node": "4nm", "pkg": "2.5d", "freq": 1800, "tdp": 700, "memType": "hbm3e", "memBW": 8000, "memCap": 192, "cores": 18432, "interconnect": "nvlink5", "precision": "fp4", "cooling": "liquid", "category": "datacenter", "year": 2025, "costEst": 35000}, "b200": {"name": "NVIDIA B200", "node": "4nm", "pkg": "2.5d", "freq": 2100, "tdp": 1000, "memType": "hbm3e", "memBW": 8000, "memCap": 192, "cores": 20480, "interconnect": "nvlink5", "precision": "fp4", "cooling": "liquid", "category": "datacenter", "year": 2025, "costEst": 40000}, "a100": {"name": "NVIDIA A100 PCIe", "node": "7nm", "pkg": "monolithic", "freq": 1410, "tdp": 400, "memType": "hbm2e", "memBW": 2000, "memCap": 80, "cores": 6912, "interconnect": "pcie5", "precision": "fp16", "cooling": "air", "category": "datacenter", "year": 2020, "costEst": 10000}, "mi300x": {"name": "AMD MI300X", "node": "5nm", "pkg": "3d", "freq": 1700, "tdp": 750, "memType": "hbm3", "memBW": 5300, "memCap": 192, "cores": 19456, "interconnect": "ualink", "precision": "fp8", "cooling": "liquid", "category": "datacenter", "year": 2024, "costEst": 22000}, "mi350": {"name": "AMD MI350", "node": "3nm", "pkg": "3d", "freq": 1900, "tdp": 750, "memType": "hbm3e", "memBW": 6000, "memCap": 288, "cores": 20480, "interconnect": "ualink", "precision": "fp8", "cooling": "liquid", "category": "datacenter", "year": 2025, "costEst": 28000}, "gaudi3": {"name": "Intel Gaudi 3", "node": "5nm", "pkg": "2.5d", "freq": 1500, "tdp": 600, "memType": "hbm2e", "memBW": 3700, "memCap": 128, "cores": 8192, "interconnect": "pcie5", "precision": "fp8", "cooling": "liquid", "category": "datacenter", "year": 2024, "costEst": 15000}, "jetson-orin-nx": {"name": "Jetson Orin NX", "node": "7nm", "pkg": "monolithic", "freq": 918, "tdp": 25, "memType": "lpddr5", "memBW": 100, "memCap": 16, "cores": 1024, "interconnect": "pcie5", "precision": "int8", "cooling": "air", "category": "edge", "year": 2023, "costEst": 500}, "jetson-agx-orin": {"name": "Jetson AGX Orin", "node": "7nm", "pkg": "monolithic", "freq": 1300, "tdp": 60, "memType": "lpddr5", "memBW": 205, "memCap": 64, "cores": 2048, "interconnect": "pcie5", "precision": "int8", "cooling": "air", "category": "edge", "year": 2023, "costEst": 1200}, "cloud-ai-100": {"name": "Qualcomm Cloud AI 100", "node": "7nm", "pkg": "monolithic", "freq": 1400, "tdp": 75, "memType": "ddr5", "memBW": 134, "memCap": 32, "cores": 4096, "interconnect": "pcie5", "precision": "int8", "cooling": "air", "category": "edge", "year": 2023, "costEst": 800}, "edge-tpu": {"name": "Google Edge TPU", "node": "14nm", "pkg": "monolithic", "freq": 500, "tdp": 4, "memType": "ddr5", "memBW": 8, "memCap": 2, "cores": 256, "interconnect": "usb", "precision": "int8", "cooling": "passive", "category": "edge", "year": 2022, "costEst": 75}, "core-ultra": {"name": "Intel Core Ultra NPU", "node": "7nm", "pkg": "monolithic", "freq": 1400, "tdp": 28, "memType": "lpddr5", "memBW": 68, "memCap": 32, "cores": 512, "interconnect": "pcie5", "precision": "int8", "cooling": "air", "category": "aipc", "year": 2024, "costEst": 400, "tops": 34}, "ryzen-ai": {"name": "AMD Ryzen AI NPU", "node": "4nm", "pkg": "monolithic", "freq": 1600, "tdp": 28, "memType": "lpddr5", "memBW": 68, "memCap": 32, "cores": 384, "interconnect": "pcie5", "precision": "int8", "cooling": "air", "category": "aipc", "year": 2024, "costEst": 350, "tops": 16}, "snapdragon-x": {"name": "Snapdragon X Elite NPU", "node": "4nm", "pkg": "monolithic", "freq": 1800, "tdp": 23, "memType": "lpddr5", "memBW": 68, "memCap": 32, "cores": 512, "interconnect": "pcie5", "precision": "int8", "cooling": "air", "category": "aipc", "year": 2024, "costEst": 500, "tops": 45}, "apple-m4": {"name": "Apple M4 Neural Engine", "node": "3nm", "pkg": "monolithic", "freq": 2000, "tdp": 22, "memType": "lpddr5", "memBW": 120, "memCap": 32, "cores": 384, "interconnect": "pcie5", "precision": "fp16", "cooling": "passive", "category": "aipc", "year": 2024, "costEst": 600, "tops": 18}, "gb200": {"name": "NVIDIA GB200 NVL72", "node": "4nm", "pkg": "2.5d", "freq": 2100, "tdp": 1000, "memType": "hbm3e", "memBW": 8000, "memCap": 192, "cores": 20480, "interconnect": "nvlink5", "precision": "fp4", "cooling": "liquid", "category": "datacenter", "year": 2025, "costEst": 60000}, "gaudi2": {"name": "Intel Gaudi 2", "node": "7nm", "pkg": "2.5d", "freq": 1350, "tdp": 600, "memType": "hbm2e", "memBW": 2450, "memCap": 96, "cores": 4096, "interconnect": "pcie5", "precision": "fp16", "cooling": "liquid", "category": "datacenter", "year": 2023, "costEst": 12000}, "tpu-v5p": {"name": "Google TPU v5p", "node": "7nm", "pkg": "2.5d", "freq": 1750, "tdp": 250, "memType": "hbm2e", "memBW": 2760, "memCap": 95, "cores": 8192, "interconnect": "pcie5", "precision": "int8", "cooling": "liquid", "category": "datacenter", "year": 2024, "costEst": 0, "cloudOnly": true, "tooltip": "2.76 TB/s HBM bandwidth; 4.8 TB/s is ICI interconnect bandwidth between chips, not memory BW"}, "trainium2": {"name": "AWS Trainium2", "node": "5nm", "pkg": "2.5d", "freq": 1500, "tdp": 500, "memType": "hbm3e", "memBW": 2460, "memCap": 96, "cores": 8192, "interconnect": "pcie5", "precision": "fp8", "cooling": "liquid", "category": "datacenter", "year": 2024, "costEst": 0, "cloudOnly": true, "tooltip": "96GB per chip; multi-chip UltraServer pods scale to 512GB+"}};
-const MODEL_DB = {"llama3-8b": {"name": "LLaMA 3 8B", "layers": 32, "kvDim": 1024, "params": 8000000000.0, "memGB": 16, "intensity": 0.15, "batchDefault": 64}, "mistral-7b": {"name": "Mistral 7B", "layers": 32, "kvDim": 1024, "params": 7000000000.0, "memGB": 14, "intensity": 0.15, "batchDefault": 64}, "gemma-7b": {"name": "Gemma 7B", "layers": 28, "kvDim": 4096, "params": 7000000000.0, "memGB": 14, "intensity": 0.14, "batchDefault": 64}, "llama3-70b": {"name": "LLaMA 3 70B", "layers": 80, "kvDim": 1024, "params": 70000000000.0, "memGB": 140, "intensity": 0.12, "batchDefault": 32}, "mixtral-8x7b": {"name": "Mixtral 8\u00d77B", "layers": 32, "kvDim": 1024, "params": 47000000000.0, "memGB": 94, "intensity": 0.13, "batchDefault": 32}, "yi-34b": {"name": "Yi 34B", "params": 34000000000.0, "memGB": 68, "intensity": 0.13, "batchDefault": 32}, "gpt35-scale": {"name": "GPT-3.5 Scale (~175B)", "layers": 96, "kvDim": 12288, "params": 175000000000.0, "memGB": 350, "intensity": 0.1, "batchDefault": 16}, "gpt4-scale": {"name": "GPT-4 Scale (~1.8T MoE)", "params": 1800000000000.0, "memGB": 3600, "intensity": 0.08, "batchDefault": 8}, "llava-13b": {"name": "LLaVA 13B", "layers": 40, "kvDim": 5120, "params": 13000000000.0, "memGB": 26, "intensity": 0.18, "batchDefault": 32}, "llama3-405b": {"name": "LLaMA 3.1 405B", "layers": 126, "kvDim": 1024, "params": 405000000000.0, "memGB": 810, "intensity": 0.09, "batchDefault": 4}};
+const HW_DB = {"h100": {"name": "NVIDIA H100 SXM5", "node": "5nm", "pkg": "2.5d", "freq": 1980, "tdp": 700, "memType": "hbm3", "memBW": 3350, "memCap": 80, "cores": 16896, "interconnect": "nvlink4", "precision": "fp8", "cooling": "liquid", "category": "datacenter", "year": 2023, "costEst": 25000, "peakFP16": 989}, "h200": {"name": "NVIDIA H200", "node": "5nm", "pkg": "2.5d", "freq": 1980, "tdp": 700, "memType": "hbm3e", "memBW": 4800, "memCap": 141, "cores": 16896, "interconnect": "nvlink4", "precision": "fp8", "cooling": "liquid", "category": "datacenter", "year": 2024, "costEst": 30000, "peakFP16": 989}, "b100": {"name": "NVIDIA B100", "node": "4nm", "pkg": "2.5d", "freq": 1800, "tdp": 700, "memType": "hbm3e", "memBW": 8000, "memCap": 192, "cores": 18432, "interconnect": "nvlink5", "precision": "fp4", "cooling": "liquid", "category": "datacenter", "year": 2025, "costEst": 35000, "peakFP16": 1750}, "b200": {"name": "NVIDIA B200", "node": "4nm", "pkg": "2.5d", "freq": 2100, "tdp": 1000, "memType": "hbm3e", "memBW": 8000, "memCap": 180, "cores": 18944, "interconnect": "nvlink5", "precision": "fp4", "cooling": "liquid", "category": "datacenter", "year": 2025, "costEst": 40000, "peakFP16": 2250, "tooltip": "180 GB usable HBM3e per GPU in HGX/DGX B200 (192 GB physical); 2.25 PF FP16, 4.5 PF FP8, 9 PF FP4 dense"}, "a100": {"name": "NVIDIA A100 PCIe", "node": "7nm", "pkg": "monolithic", "freq": 1410, "tdp": 300, "memType": "hbm2e", "memBW": 1935, "memCap": 80, "cores": 6912, "interconnect": "pcie4", "precision": "fp16", "cooling": "air", "category": "datacenter", "year": 2021, "costEst": 10000, "peakFP16": 312, "tooltip": "A100 80GB PCIe: 300 W, 1,935 GB/s, PCIe Gen4, 312 TFLOPS FP16 dense"}, "mi300x": {"name": "AMD MI300X", "node": "5nm", "pkg": "3d", "freq": 2100, "tdp": 750, "memType": "hbm3", "memBW": 5300, "memCap": 192, "cores": 19456, "interconnect": "infinityfabric", "precision": "fp8", "cooling": "liquid", "category": "datacenter", "year": 2024, "costEst": 22000, "peakFP16": 1307, "tooltip": "192 GB HBM3, 5.3 TB/s, 750 W, 1,307 TFLOPS FP16 dense, Infinity Fabric links"}, "mi350": {"name": "AMD MI355X (MI350 series)", "node": "3nm", "pkg": "3d", "freq": 2400, "tdp": 1400, "memType": "hbm3e", "memBW": 8000, "memCap": 288, "cores": 16384, "interconnect": "ualink", "precision": "fp8", "cooling": "liquid", "category": "datacenter", "year": 2025, "costEst": 28000, "peakFP16": 2500, "tooltip": "MI355X: 288 GB HBM3e, 8 TB/s, 1,400 W liquid-cooled, 2.5 PF FP16 dense, FP4/FP6 support. The air-cooled MI350X is 1,000 W and 2.3 PF"}, "gaudi3": {"name": "Intel Gaudi 3", "node": "5nm", "pkg": "2.5d", "freq": 1500, "tdp": 900, "memType": "hbm2e", "memBW": 3700, "memCap": 128, "cores": 8192, "interconnect": "ethernet", "precision": "fp8", "cooling": "liquid", "category": "datacenter", "year": 2024, "costEst": 15000, "peakFP16": 1835, "fp8Ratio": 1, "linkBW": 600, "tooltip": "Gaudi 3 OAM (HL-325L): 900 W air-cooled, 128 GB HBM2e, 3.7 TB/s, 1,835 TFLOPS for both BF16 and FP8 matrix ops, 24x 200 GbE RoCE"}, "jetson-orin-nx": {"name": "Jetson Orin NX", "node": "8nm", "pkg": "monolithic", "freq": 918, "tdp": 25, "memType": "lpddr5", "memBW": 102, "memCap": 16, "cores": 1024, "interconnect": "pcie4", "precision": "int8", "cooling": "air", "category": "edge", "year": 2023, "costEst": 500, "peakFP16": 25, "tooltip": "Orin NX 16GB: Samsung 8 nm, 10-25 W, 102 GB/s LPDDR5, 100 TOPS INT8 sparse (50 dense)"}, "jetson-agx-orin": {"name": "Jetson AGX Orin", "node": "8nm", "pkg": "monolithic", "freq": 1300, "tdp": 60, "memType": "lpddr5", "memBW": 205, "memCap": 64, "cores": 2048, "interconnect": "pcie4", "precision": "int8", "cooling": "air", "category": "edge", "year": 2023, "costEst": 1200, "peakFP16": 69, "tooltip": "AGX Orin 64GB: Samsung 8 nm, 15-60 W, 204.8 GB/s LPDDR5, 275 TOPS INT8 sparse (~138 dense)"}, "cloud-ai-100": {"name": "Qualcomm Cloud AI 100", "node": "7nm", "pkg": "monolithic", "freq": 1400, "tdp": 75, "memType": "lpddr4x", "memBW": 137, "memCap": 32, "cores": 4096, "interconnect": "pcie4", "precision": "int8", "cooling": "air", "category": "edge", "year": 2023, "costEst": 800, "peakFP16": 200, "tooltip": "Cloud AI 100 Pro: 7 nm, 75 W, 32 GB LPDDR4x at ~137 GB/s, ~400 TOPS INT8, PCIe Gen4"}, "edge-tpu": {"name": "Google Edge TPU", "node": "14nm", "pkg": "monolithic", "freq": 500, "tdp": 2, "memType": "lpddr4x", "memBW": 8, "memCap": 1, "cores": 256, "interconnect": "usb", "precision": "int8", "cooling": "passive", "category": "edge", "year": 2019, "costEst": 75, "peakFP16": 2, "tooltip": "Edge TPU: 4 TOPS INT8 at ~2 W, USB 3 (5 Gb/s). It has ~8 MB of on-chip SRAM and no DRAM of its own: models must fit on-chip or stream from the host. 1 GB here is the Coral Dev Board's host LPDDR4"}, "core-ultra": {"name": "Intel Core Ultra (Meteor Lake) NPU", "node": "7nm", "pkg": "monolithic", "freq": 1400, "tdp": 28, "memType": "lpddr5", "memBW": 120, "memCap": 32, "cores": 512, "interconnect": "pcie5", "precision": "int8", "cooling": "air", "category": "aipc", "year": 2024, "costEst": 400, "peakFP16": 5.5, "tooltip": "NPU: 11 TOPS INT8. The often-quoted 34 TOPS is the CPU+GPU+NPU platform total. LPDDR5x-7467: ~120 GB/s"}, "ryzen-ai": {"name": "AMD Ryzen AI (Hawk Point) NPU", "node": "4nm", "pkg": "monolithic", "freq": 1600, "tdp": 28, "memType": "lpddr5", "memBW": 120, "memCap": 32, "cores": 384, "interconnect": "pcie5", "precision": "int8", "cooling": "air", "category": "aipc", "year": 2024, "costEst": 350, "peakFP16": 8, "tooltip": "NPU: 16 TOPS INT8; LPDDR5x-7500: ~120 GB/s"}, "snapdragon-x": {"name": "Snapdragon X Elite NPU", "node": "4nm", "pkg": "monolithic", "freq": 1800, "tdp": 23, "memType": "lpddr5", "memBW": 135, "memCap": 32, "cores": 512, "interconnect": "pcie5", "precision": "int8", "cooling": "air", "category": "aipc", "year": 2024, "costEst": 500, "peakFP16": 22.5, "tooltip": "Hexagon NPU: 45 TOPS INT8; LPDDR5x-8448: ~135 GB/s"}, "apple-m4": {"name": "Apple M4 Neural Engine", "node": "3nm", "pkg": "monolithic", "freq": 2000, "tdp": 22, "memType": "lpddr5", "memBW": 120, "memCap": 32, "cores": 384, "interconnect": "pcie5", "precision": "fp16", "cooling": "passive", "category": "aipc", "year": 2024, "costEst": 600, "peakFP16": 19, "tooltip": "Neural Engine: 38 TOPS (Apple figure); 120 GB/s unified LPDDR5X memory"}, "gb200": {"name": "NVIDIA GB200 (per GPU, NVL72)", "node": "4nm", "pkg": "2.5d", "freq": 2100, "tdp": 1200, "memType": "hbm3e", "memBW": 8000, "memCap": 186, "cores": 18944, "interconnect": "nvlink5", "precision": "fp4", "cooling": "liquid", "category": "datacenter", "year": 2025, "costEst": 60000, "peakFP16": 2500, "tooltip": "Per-GPU values in an NVL72 rack: 186 GB HBM3e, 8 TB/s, 2.5 PF FP16 dense. ~1,200 W per GPU is an estimate (a GB200 superchip with 2 GPUs + Grace is up to ~2,700 W)"}, "gaudi2": {"name": "Intel Gaudi 2", "node": "7nm", "pkg": "2.5d", "freq": 1350, "tdp": 600, "memType": "hbm2e", "memBW": 2450, "memCap": 96, "cores": 4096, "interconnect": "ethernet", "precision": "fp16", "cooling": "liquid", "category": "datacenter", "year": 2023, "costEst": 12000, "peakFP16": 432, "linkBW": 300, "tooltip": "Gaudi 2: 96 GB HBM2e, 2.45 TB/s, 600 W, ~432 TFLOPS BF16 and ~865 TFLOPS FP8, 24x 100 GbE RoCE"}, "tpu-v5p": {"name": "Google TPU v5p", "node": "7nm", "pkg": "2.5d", "freq": 1750, "tdp": 250, "memType": "hbm2e", "memBW": 2765, "memCap": 95, "cores": 8192, "interconnect": "ici", "precision": "int8", "cooling": "liquid", "category": "datacenter", "year": 2024, "costEst": 0, "cloudOnly": true, "tooltip": "95 GB HBM2e at 2,765 GB/s; 459 TFLOPS BF16, 918 TOPS INT8. ICI is 4,800 Gbps (600 GB/s) per chip, not memory bandwidth. Google does not publish TDP or process node; those values are estimates", "peakFP16": 459, "linkBW": 600}, "trainium2": {"name": "AWS Trainium2", "node": "5nm", "pkg": "2.5d", "freq": 1500, "tdp": 500, "memType": "hbm3e", "memBW": 2900, "memCap": 96, "cores": 8192, "interconnect": "neuronlink", "precision": "fp8", "cooling": "liquid", "category": "datacenter", "year": 2024, "costEst": 0, "cloudOnly": true, "tooltip": "96 GiB HBM per chip at 2.9 TB/s; 667 TFLOPS BF16 and 1,299 TFLOPS FP8 dense; NeuronLink at 1 TB/s chip-to-chip (AWS figure). TDP is not published; 500 W is an estimate", "peakFP16": 667, "fp8Ratio": 1.95, "linkBW": 1000}};
+const MODEL_DB = {"llama3-8b": {"name": "LLaMA 3 8B", "layers": 32, "kvDim": 1024, "params": 8000000000.0, "memGB": 16, "intensity": 0.15, "batchDefault": 64}, "mistral-7b": {"name": "Mistral 7B", "layers": 32, "kvDim": 1024, "params": 7000000000.0, "memGB": 14, "intensity": 0.15, "batchDefault": 64}, "gemma-7b": {"name": "Gemma 7B", "layers": 28, "kvDim": 4096, "params": 7000000000.0, "memGB": 14, "intensity": 0.14, "batchDefault": 64}, "llama3-70b": {"name": "LLaMA 3 70B", "layers": 80, "kvDim": 1024, "params": 70000000000.0, "memGB": 140, "intensity": 0.12, "batchDefault": 32}, "mixtral-8x7b": {"name": "Mixtral 8\u00d77B", "layers": 32, "kvDim": 1024, "params": 47000000000.0, "memGB": 94, "intensity": 0.13, "batchDefault": 32}, "yi-34b": {"name": "Yi 34B", "params": 34000000000.0, "memGB": 68, "intensity": 0.13, "batchDefault": 32}, "gpt35-scale": {"name": "GPT-3.5 Scale (~175B)", "layers": 96, "kvDim": 12288, "params": 175000000000.0, "memGB": 350, "intensity": 0.1, "batchDefault": 16}, "gpt4-scale": {"name": "GPT-4 Scale (~1.8T MoE, reported)", "params": 1800000000000.0, "memGB": 3600, "intensity": 0.08, "batchDefault": 8}, "llava-13b": {"name": "LLaVA 13B", "layers": 40, "kvDim": 5120, "params": 13000000000.0, "memGB": 26, "intensity": 0.18, "batchDefault": 32}, "llama3-405b": {"name": "LLaMA 3.1 405B", "layers": 126, "kvDim": 1024, "params": 405000000000.0, "memGB": 810, "intensity": 0.09, "batchDefault": 4}};
 
 // ============================================
 // STATE
@@ -815,7 +820,7 @@ function showCustomSiliconMode() {
 function onWorkloadTypeChange() {
     const wt = val('sel-wtype');
     const descs = {
-        'inference-decode': 'Memory-bound autoregressive decode. Batch serving, GPU ~90%.',
+        'inference-decode': 'Memory-bound autoregressive decode. Throughput is set by memory bandwidth; batching raises it.',
         'inference-prefill': 'Compute-bound prompt processing. High FLOPS utilization.',
         'agentic': 'Multi-step AI agent: planning→routing→tools→reasoning. GPU idle ~79% of time.',
         'training': 'Compute-heavy forward+backward passes. Large batches, high GPU util.',
@@ -841,15 +846,15 @@ function loadCaseStudy() {
     const cs = val('sel-case');
     const cases = {
         'cs-h100-cluster': {preset:'h100',wtype:'inference-decode',desc:'Chapter 8: Analyze H100 cluster power draw at 700W TDP with liquid cooling. Observe thermal behavior and power efficiency.'},
-        'cs-dvfs': {preset:'h100',wtype:'inference-decode',desc:'Chapter 8: Try changing clock from 2000→1200 MHz. Watch power drop quadratically while perf drops linearly. This is DVFS.', freq:2000},
+        'cs-dvfs': {preset:'h100',wtype:'inference-decode',desc:'Chapter 8: Try changing clock from 2000→1200 MHz. Voltage follows the clock, so power drops roughly cubically while peak compute drops linearly; decode tokens/s barely moves because it is memory-bound. This is DVFS.', freq:2000},
         'cs-hbm-compare': {preset:'h100',wtype:'inference-decode',desc:'Chapter 4: Compare HBM3 vs HBM3e vs HBM4. Switch memory type and observe throughput impact on memory-bound workloads.'},
         'cs-bottleneck': {preset:'h100',wtype:'inference-decode',desc:'Chapter 11: Switch between prefill (compute-bound) and decode (memory-bound) to see how bottleneck shifts on roofline.'},
-        'cs-agentic': {preset:'h100',wtype:'agentic',desc:'Chapter 14: Compare agentic AI (21% GPU util) vs traditional inference (90% GPU util). See the economics shift.'},
+        'cs-agentic': {preset:'h100',wtype:'agentic',desc:'Chapter 14: Compare agentic AI vs traditional inference. GPU utilization comes from the simulator’s assumed phase timings (~21% busy), not measurement. See the economics shift.'},
         'cs-buildvbuy': {preset:'h100',wtype:'inference-decode',desc:'Chapter 18, Exercise 18.1: Compare buying H100s vs designing custom silicon. When does build make sense? Check the Economics tab.'},
         'ex-dvfs': {preset:'h100',wtype:'inference-decode',desc:'Exercise 8.1: Slide clock frequency from 800→2200 MHz. Note how power scales with V²f while perf scales linearly.',freq:800},
         'ex-iceberg': {preset:'h100',wtype:'inference-decode',desc:'Exercise 8.2: Check the Economics tab → Power Iceberg. Adjust PUE to see how facility overhead multiplies chip power cost.'},
         'ex-memhier': {preset:'h100',wtype:'inference-decode',desc:'Chapter 4, Exercise 4.1: Switch memory from DDR5→HBM3→HBM3e→HBM4. Watch the memory ceiling rise on the roofline.'},
-        'ex-hbmcost': {preset:'a100',wtype:'inference-decode',desc:'Chapter 4: Compare A100 (HBM2e) vs H200 (HBM3e) in Economics tab for cost-performance analysis.'},
+        'ex-hbmcost': {preset:'a100',wtype:'inference-decode',desc:'Chapter 4: Compare A100 (HBM2e) vs H100 (HBM3) in the Economics tab for cost-performance analysis.'},
         'ex-workload': {preset:'h100',wtype:'inference-decode',desc:'Switch workload types and observe which resource becomes the bottleneck. Check Analysis tab.'},
         'ex-agentic': {preset:'h100',wtype:'agentic',desc:'Open Agentic AI tab. Compare GPU utilization and cost per query vs traditional inference.'},
     };
@@ -888,7 +893,9 @@ function runSim() {
     // BUG-006 FIX: Validate FP4/MXFP4 only available on Blackwell (B100/B200)
     const currentPreset = val('sel-preset');
     const isBlackwell = (currentPreset === 'b100' || currentPreset === 'b200' || currentPreset === 'gb200');
-    if(prec === 'fp4' && !isBlackwell) {
+    // FP4 hardware support: Blackwell, and AMD MI350 series (MXFP4)
+    const fp4Capable = isBlackwell || currentPreset === 'mi350';
+    if(prec === 'fp4' && !fp4Capable) {
         prec = 'fp8'; // Fall back to FP8
         $('sel-prec').value = 'fp8';
         // Warning will be shown in validation panel
@@ -909,6 +916,7 @@ function runSim() {
         '4nm': {capScale:0.70, vdd:0.75, leakBase:55, yieldFactor:0.65},
         '5nm': {capScale:0.85, vdd:0.80, leakBase:40, yieldFactor:0.72},
         '7nm': {capScale:1.00, vdd:0.85, leakBase:25, yieldFactor:0.80},
+        '8nm': {capScale:1.15, vdd:0.90, leakBase:20, yieldFactor:0.85},
         '14nm':{capScale:1.60, vdd:1.00, leakBase:15, yieldFactor:0.90},
     };
     const np = nodeParams[node] || nodeParams['5nm'];
@@ -922,13 +930,29 @@ function runSim() {
     const pp = pkgParams[pkg] || pkgParams['monolithic'];
 
     // Memory BW (GB/s)
-    const memBWMap = {hbm4:3200, hbm3e:4800, hbm3:3350, hbm2e:2000, lpddr5:100, ddr5:80};
-    let memBW = memBWMap[memType] || 2000;
-    if(pkg==='3d' && memBW > 200) memBW *= 1.2;
+    // A preset's own published bandwidth is used when its memory type is selected.
+    // Switching HBM generation on a preset keeps its stack count and scales by
+    // per-stack bandwidth (JEDEC-class: HBM2e 3.6 Gb/s x1024, HBM3 6.4 x1024,
+    // HBM3e 9.6 x1024, HBM4 8 Gb/s x2048).
+    const hbmPerStack = {hbm2e:461, hbm3:819, hbm3e:1229, hbm4:2048};
+    // Defaults for custom designs (typical 5-8 stack accelerators; client memory)
+    const memBWDefault = {hbm4:8000, hbm3e:4800, hbm3:3350, hbm2e:2000, lpddr5:120, lpddr4x:68, ddr5:80};
+    const hwPreset = HW_DB[currentPreset];
+    let memBW;
+    if(hwPreset && hwPreset.memBW && memType === hwPreset.memType) {
+        memBW = hwPreset.memBW;
+    } else if(hwPreset && hwPreset.memBW && hbmPerStack[memType] && hbmPerStack[hwPreset.memType]) {
+        memBW = hwPreset.memBW * hbmPerStack[memType] / hbmPerStack[hwPreset.memType];
+    } else {
+        memBW = memBWDefault[memType] || 2000;
+        if(pkg==='3d' && memBW > 200) memBW *= 1.2; // custom 3D designs: wider memory interface (assumption)
+    }
 
-    // Link BW (GB/s)
-    const linkBWMap = {nvlink5:900, nvlink4:450, ualink:400, pcie6:128, pcie5:64, usb:5};
-    const linkBW = linkBWMap[link] || 128;
+    // Link BW (GB/s, per direction)
+    const linkBWMap = {nvlink5:900, nvlink4:450, ualink:400, pcie6:128, pcie5:64, pcie4:32,
+                       infinityfabric:448, ethernet:600, ici:600, neuronlink:1000, usb:0.625};
+    let linkBW = linkBWMap[link] || 128;
+    if(hwPreset && hwPreset.linkBW && link === hwPreset.interconnect) linkBW = hwPreset.linkBW;
 
     // Precision multipliers
     const precMult = {fp32:1, fp16:2, fp8:4, fp4:8, int8:4, int4:8};
@@ -940,9 +964,14 @@ function runSim() {
     // H100 reference: 16896 cores @ 1980 MHz → 989 TFLOPS FP16, 1979 FP8
     // Base TFLOPS at FP16: cores * freq * calibFactor
     // calibFactor = 989 / (16896 * 1980) = 0.02956 per core-MHz for FP16
-    const calibFactor = 0.0000296; // TFLOPS per (core * MHz) at FP16
+    // Presets carry their published dense FP16 peak (peakFP16); the calibration is
+    // taken from it so changing cores/clock scales from the real part.
+    let calibFactor = 0.0000296; // TFLOPS per (core * MHz) at FP16 (H100 reference)
+    if(hwPreset && hwPreset.peakFP16) calibFactor = hwPreset.peakFP16 / (hwPreset.cores * hwPreset.freq);
+    // fp32 here means TF32 on tensor cores (half the FP16 rate), not plain FP32 SIMT
     const precTFLOPSMult = {fp32:0.5, fp16:1, fp8:2, fp4:4, int8:2, int4:4};
-    const ptm = precTFLOPSMult[prec] || 1;
+    let ptm = precTFLOPSMult[prec] || 1;
+    if(hwPreset && hwPreset.fp8Ratio && (prec === 'fp8' || prec === 'int8')) ptm = hwPreset.fp8Ratio;
     const rawPeakTFLOPS = cores * freq * calibFactor * ptm;
 
     // Memory BW in TB/s (raw)
@@ -952,8 +981,8 @@ function runSim() {
 
     // Workload arithmetic intensity
     const wtIntensity = {
-        'inference-decode': 0.15, 'inference-prefill': 50, 'agentic': 0.15,
-        'training': 100, 'edge': 0.3, 'aipc': 0.25, 'moe': 0.5
+        'inference-decode': 1, 'inference-prefill': 50, 'agentic': 1,
+        'training': 1000, 'edge': 1, 'aipc': 1, 'moe': 0.5
     };
     let baseIntensity = wtIntensity[wtype] || 0.15;
 
@@ -961,20 +990,40 @@ function runSim() {
     const model = MODEL_DB[modelKey];
     // Only apply model intensity for memory-bound workloads
     const isComputeBound = (wtype === 'training' || wtype === 'inference-prefill');
+    // Decode-type workloads: intensity follows from the traffic model below
+    // (2*params*batch FLOPs per step over weights + batch*KV bytes per step).
+    const isDecodeLike = ['inference-decode','agentic','edge','aipc'].includes(wtype);
     if(model && modelKey !== 'custom' && !isComputeBound) {
         baseIntensity = model.intensity;
     }
+    {
+        const P = model ? model.params : 70e9;
+        let kvTok;
+        if(model && model.layers && model.kvDim) kvTok = 2 * model.layers * model.kvDim * pb;
+        else { const L = Math.sqrt(P/1e9)*8; kvTok = 2 * L * Math.sqrt(P/(12*L)) * pb; }
+        const stepBytes = P * pb + batch * kvTok * 2048;
+        if(isDecodeLike && model) baseIntensity = (2 * P * batch) / stepBytes;
+        // Prefill: a 2048-token prompt reuses each weight byte 2048 times per sequence
+        if(wtype === 'inference-prefill') baseIntensity = (2 * 2048) / pb;
+    }
+    const intensityFromTraffic = (isDecodeLike && model) || wtype === 'inference-prefill';
 
     // Compiler fusion boost
     const fusionBoost = 1.0 + (fusion / 100) * 3.0;
-    const effectiveIntensity = baseIntensity * fusionBoost;
+    // Fusion removes activation round-trips; it cannot remove the weight/KV reads
+    // that set decode intensity, so it is not applied to traffic-derived values.
+    const effectiveIntensity = intensityFromTraffic ? baseIntensity : baseIntensity * fusionBoost;
 
     // Network weight
     const commWeight = wtype === 'moe' ? 0.75 : 0;
 
     // Thermal solver (iterative DVFS)
+    // DVFS: supply voltage tracks clock (linear V-f approximation around the
+    // part's nominal clock), so dynamic power ∝ V²f falls roughly cubically.
+    const fNom = (hwPreset && hwPreset.freq) ? hwPreset.freq : 1400;
+    const vddAt = f => np.vdd * Math.max(0.7, Math.min(1.15, 0.4 + 0.6 * f / fNom));
     let simFreq = freq;
-    let simVdd = np.vdd;
+    let simVdd = vddAt(freq);
     let thermalThrottle = false;
     let powerThrottle = false;
     const coolTRes = cool === 'liquid' ? 0.025 : (cool === 'passive' ? 0.25 : 0.12);
@@ -997,7 +1046,7 @@ function runSim() {
             thermalThrottle = jTemp > maxTj;
             powerThrottle = totalPower > tdpLimit;
             simFreq -= 100;
-            simVdd = np.vdd * Math.sqrt(simFreq / freq);
+            simVdd = vddAt(simFreq);
         } else break;
     }
 
@@ -1052,17 +1101,26 @@ function runSim() {
     const memoryMargin = memCap - totalMemRequired;
     // Prefill: compute-bound → TFLOPS / (2 * params)
     const prefillTokPerSec = (attained * 1e12) / (2 * modelParams);
+    // Training: forward + backward ≈ 6 * params FLOPs per token
+    const trainTokPerSec = (attained * 1e12) / (6 * modelParams);
     // Decode: memory-bound → memBW_bytes / (model_bytes_per_token)
     // Each token generation reads full model weights once: params * bytes_per_param
     const modelBytesPerParam = pb;
     // Decode memory traffic per step: full weights + full KV cache are re-read every
     // token (Chapter 3: BW/token = (Parameters + KV Cache) / target_latency).
+    // In a batched decode step the weights are read once and shared, but every
+    // request's KV cache is read: step bytes = weights + batch * KV per request.
     const kvTotalPerRequest = kvCacheBytesPerToken * contextLength;
-    const bytesPerToken = modelParams * modelBytesPerParam + kvTotalPerRequest;
-    const decodeTokPerSecPerUser = memBW * 1e9 / bytesPerToken;
-    const decodeTokPerSec = decodeTokPerSecPerUser * Math.min(batch, 128);
-    const tokPerSec = wtype.includes('prefill') || wtype === 'training' ? prefillTokPerSec : decodeTokPerSec;
-    const latencyPerTok = decodeTokPerSec > 0 ? (1000 / (decodeTokPerSec / batch)) : 999;
+    const bytesPerStep = modelParams * modelBytesPerParam + batch * kvTotalPerRequest;
+    const memLimitedTokPerSec = batch * memBW * 1e9 / bytesPerStep;
+    const computeLimitedTokPerSec = (finalTFLOPS * 1e12) / (2 * modelParams);
+    let decodeTokPerSec = Math.min(memLimitedTokPerSec, computeLimitedTokPerSec);
+    // Distributed MoE: all-to-all expert traffic stalls decode when the network ceiling binds
+    if(commWeight > 0 && netCeil < Math.min(computeCeil, memCeil)) decodeTokPerSec *= netCeil / Math.min(computeCeil, memCeil);
+    const decodeTokPerSecPerUser = decodeTokPerSec / batch;
+    const bytesPerToken = bytesPerStep / batch;
+    const tokPerSec = wtype === 'training' ? trainTokPerSec : (wtype.includes('prefill') ? prefillTokPerSec : decodeTokPerSec);
+    const latencyPerTok = decodeTokPerSecPerUser > 0 ? (1000 / decodeTokPerSecPerUser) : 999;
 
     // Economics
     const elecRate = parseFloat($('inp-elec').value) || 0.12;
@@ -1092,7 +1150,7 @@ function runSim() {
     const tapeoutCost = 20e6;
     const totalNRE = swNRE + siliconNRE + tapeoutCost;
     const unitCost = 482; // per chip recurring
-    const breakEvenUnits = Math.ceil(totalNRE / (hwCost - unitCost));
+    const breakEvenUnits = hwCost > unitCost ? Math.ceil(totalNRE / (hwCost - unitCost)) : Infinity;
 
     // Power iceberg
     const vrmLoss = 0.08;
@@ -1126,7 +1184,7 @@ function runSim() {
         swNRE, totalNRE, unitCost, breakEvenUnits, chipToGrid, vrmLoss, psuLoss,
         agenticPhases, agenticTotal, gpuUtilAgentic, tradLatency, tradQueriesPerHr, agenticQueriesPerHr,
         effectiveMemBWTBS, commWeight, np, pm, pb,
-        preset: currentPreset, isBlackwell: isBlackwell
+        preset: currentPreset, isBlackwell: isBlackwell, fp4Capable: fp4Capable
     };
 
     // Update all UI
@@ -1203,7 +1261,7 @@ function updateBottleneckPanel() {
     if(r.bottleneck.includes('Memory')) {
         if(r.prec !== 'fp4' && r.prec !== 'int4') recs.push({pri:'CRITICAL',icon:'✅',text:'Enable lower precision (→FP4/INT4): +2-4× effective BW',impact:'+100-200% throughput'});
         if(r.memType !== 'hbm4' && r.memType !== 'hbm3e') recs.push({pri:'HIGH',icon:'✅',text:'Upgrade memory (→HBM3e/HBM4)',impact:'+40-100% throughput'});
-        if(r.fusion < 60) recs.push({pri:'MEDIUM',icon:'⚠️',text:'Increase compiler fusion to 60%+',impact:'+20-40% throughput'});
+        if(r.fusion < 60) recs.push({pri:'MEDIUM',icon:'⚠️',text:'Increase compiler fusion to 60%+',impact:'Fewer activation round-trips (helps prefill/training more than decode)'});
         recs.push({pri:'LOW',icon:'❌',text:'Adding cores won\'t help (memory-limited)',impact:'Minimal'});
     } else if(r.bottleneck.includes('Compute')) {
         recs.push({pri:'CRITICAL',icon:'✅',text:'Increase clock frequency or core count',impact:'+linear throughput'});
@@ -1232,8 +1290,8 @@ function validateConfiguration(r) {
         let suggestions = [];
         if(r.prec === 'fp16' || r.prec === 'fp32') {
             suggestions.push(`Enable ${r.prec === 'fp16' ? 'FP8' : 'FP16'} quantization (${r.prec === 'fp16' ? '2×' : '4×'} memory reduction)`);
-        } else if(r.prec === 'fp8' && r.isBlackwell) {
-            suggestions.push('Enable FP4 on Blackwell (2× further reduction)');
+        } else if(r.prec === 'fp8' && r.fp4Capable) {
+            suggestions.push('Enable FP4 (2× further reduction)');
         }
         if(r.batch > 1) {
             const newBatch = Math.max(1, Math.floor(r.batch / 2));
@@ -1265,18 +1323,17 @@ function validateConfiguration(r) {
             suggestions:['Switch to liquid cooling','Reduce clock frequency','Upgrade to lower-power process node']
         });
     }
-    if(r.tdpLimit > 700 && r.cool !== 'liquid') {
+    if(r.tdpLimit > 1000 && r.cool !== 'liquid') {
         warnings.push({type:'POWER',severity:'HIGH',icon:'🟠',
-            title:'POWER: High TDP Without Liquid Cooling',
-            message:`${r.tdpLimit}W TDP with ${r.cool} cooling is impractical. Air cooling max ~600W sustained.`,
-            suggestions:[`Switch to liquid cooling (required above 600W)`,`Budget ~$50k-100k per rack for liquid cooling infrastructure`]
+            title:'POWER: Very High TDP Without Liquid Cooling',
+            message:`${r.tdpLimit}W with ${r.cool} cooling is at or beyond what air can remove. Air-cooled 8-GPU servers ship at 700-1000W per GPU (HGX H100, HGX B200) with very large heatsinks and high airflow; above ~1000W direct liquid cooling is the norm (GB200 NVL72, MI355X).`,
+            suggestions:['Switch to direct liquid cooling','Check rack power density (air-cooled racks are usually limited to ~40kW)']
         });
-    }
-    if(r.tdpLimit >= 1000) {
-        warnings.push({type:'POWER',severity:'MEDIUM',icon:'🟡',
-            title:'POWER: Extreme TDP — DLC Required',
-            message:`${r.tdpLimit}W per device requires direct liquid cooling (DLC) or immersion cooling.`,
-            suggestions:['Standard air cooling cannot handle >600W sustained','Plan for specialized cooling infrastructure','Check datacenter power delivery capacity']
+    } else if(r.tdpLimit > 700 && r.cool !== 'liquid') {
+        info.push({type:'POWER',severity:'LOW',icon:'ℹ️',
+            title:'POWER: Air Cooling Near Its Practical Limit',
+            message:`${r.tdpLimit}W air-cooled is possible (e.g. HGX B200 at 1000W) but needs large heatsinks, high airflow and lower rack density.`,
+            suggestions:['Compare against liquid cooling for rack density and fan power']
         });
     }
     if(r.cool === 'passive' && r.tdpLimit > 30) {
@@ -1326,13 +1383,14 @@ function validateConfiguration(r) {
     }
 
     // 5. ECONOMIC VALIDATION
-    const costPerToken = r.tokPerSec > 0 ? (r.totalPower * r.elecRate / 3600000 / r.tokPerSec * 1000) : 999;
-    if(costPerToken > 0.01 && r.tokPerSec > 0) {
+    // Electricity-only cost per million tokens: W × $/kWh / 3.6e6 = $/s; ÷ tok/s × 1e6
+    const elecPerMTok = r.tokPerSec > 0 ? (r.totalPower * r.pue * r.elecRate / 3600000 / r.tokPerSec * 1e6) : Infinity;
+    if(elecPerMTok > 1 && r.tokPerSec > 0) {
         warnings.push({type:'ECONOMICS',severity:'HIGH',icon:'💰',
-            title:'Very High Cost Per Token',
-            message:`$${costPerToken.toFixed(4)}/token is well above industry standard (~$0.001).`,
-            suggestions:['Optimize batch size','Review hardware selection','Check if quantization reduces cost',
-                'Compare with cloud API pricing (OpenAI/Anthropic: $0.001-0.003/token)']
+            title:'High Energy Cost Per Token',
+            message:`Electricity alone costs $${elecPerMTok.toFixed(2)} per million tokens (before hardware). Well-batched decode on current GPUs is typically a few cents per million tokens in electricity.`,
+            suggestions:['Increase batch size','Review hardware selection','Check if quantization reduces cost',
+                'Remember API list prices are quoted per million tokens and include hardware, margin and idle time']
         });
     }
     // Utilization check
@@ -1346,15 +1404,15 @@ function validateConfiguration(r) {
     }
 
     // 6. PRECISION COMPATIBILITY
-    if(r.prec === 'fp4' && !r.isBlackwell) {
+    if(r.prec === 'fp4' && !r.fp4Capable) {
         errors.push({type:'COMPATIBILITY',severity:'CRITICAL',icon:'🔴',
             title:'FP4/MXFP4 Unavailable',
-            message:`FP4 precision requires Blackwell architecture (B100/B200/GB200). Auto-fallback to FP8 applied.`,
-            suggestions:['Use FP8 or FP16 instead','Upgrade to Blackwell hardware for FP4 support']
+            message:`Native FP4 needs Blackwell (B100/B200/GB200) or AMD MI350 series hardware. Auto-fallback to FP8 applied.`,
+            suggestions:['Use FP8 or FP16 instead','Choose FP4-capable hardware']
         });
     }
     if(r.prec === 'fp8') {
-        const noFP8 = ['a100','gaudi2','edge-tpu','jetson-orin-nx','jetson-agx-orin','cloud-ai-100',
+        const noFP8 = ['a100','edge-tpu','jetson-orin-nx','jetson-agx-orin','cloud-ai-100',
                         'core-ultra','ryzen-ai','snapdragon-x','apple-m4','tpu-v5p'];
         if(noFP8.includes(r.preset)) {
             warnings.push({type:'COMPATIBILITY',severity:'HIGH',icon:'🟠',
@@ -1387,16 +1445,16 @@ function validateConfiguration(r) {
 
     // 9. DIE SIZE WARNING
     const dieSize = r.cores * (r.node === '2nm' ? 0.03 : r.node === '3nm' ? 0.035 : r.node === '5nm' ? 0.05 : 0.08);
-    if(dieSize > 1000 && r.pkg === 'monolithic') {
+    if(dieSize > 858 && r.pkg === 'monolithic') {
         errors.push({type:'FABRICATION',severity:'CRITICAL',icon:'🔴',
             title:'Die Size Exceeds Reticle Limit',
-            message:`~${dieSize.toFixed(0)}mm² too large for monolithic die. Must use chiplet/multi-die architecture.`,
+            message:`~${dieSize.toFixed(0)}mm² exceeds the ~858mm² reticle limit (26×33mm). Must use chiplet/multi-die architecture.`,
             suggestions:['Switch to 2.5D CoWoS or 3D stacking','Reduce core count','Use smaller process node']
         });
-    } else if(dieSize > 800 && r.pkg === 'monolithic') {
+    } else if(dieSize > 750 && r.pkg === 'monolithic') {
         warnings.push({type:'FABRICATION',severity:'MEDIUM',icon:'🟡',
             title:'Die Size Near Reticle Limit',
-            message:`~${dieSize.toFixed(0)}mm² is approaching reticle limit (~800mm²). Yield will be very low.`,
+            message:`~${dieSize.toFixed(0)}mm² is approaching the reticle limit (~858mm², 26×33mm). Yield will be low.`,
             suggestions:['Consider chiplet architecture for better yield','Move to smaller process node']
         });
     }
@@ -1492,11 +1550,11 @@ function updateTokenPanel() {
     Batched (×${r.batch}): <b>${formatNum(r.decodeTokPerSec)}</b> tok/s<br>
     Latency: <b>${(1000/r.decodeTokPerSecPerUser).toFixed(1)}</b> ms/tok</div>`;
     h += '</div>';
-    const costPer1k = r.tokPerSec > 0 ? (r.totalPower * r.elecRate / 3600000 / r.tokPerSec * 1000).toFixed(6) : '∞';
+    const elecPerM = r.tokPerSec > 0 ? (r.totalPower * r.pue * r.elecRate / 3600000 / r.tokPerSec * 1e6).toFixed(4) : '∞';
     const tokPerHour = r.tokPerSec * 3600;
     h += `<div style="margin-top:6px;font-size:9px;color:#71717a;font-family:'JetBrains Mono',monospace;">
     Total Capacity: <b style="color:#f4f4f5;">${formatNum(tokPerHour)}</b> tokens/hour &nbsp;|&nbsp;
-    Cost/1K tokens: <b style="color:#f4f4f5;">$${costPer1k}</b></div>`;
+    Electricity/1M tokens: <b style="color:#f4f4f5;">$${elecPerM}</b></div>`;
 
     $('panel-tokens').innerHTML = h;
 }
@@ -1547,7 +1605,7 @@ function updateCODFPanel() {
     // Step 2: Co-optimization options
     h += `<br><b>Step 2: Co-Optimize (CODF Principle #3)</b><br>`;
     if(constraints[0].name === 'Memory BW') {
-        h += `&nbsp;&nbsp;A. ✅ Increase memory BW (+43% with HBM3e→HBM4)<br>`;
+        h += `&nbsp;&nbsp;A. ✅ Increase memory BW (HBM3e→HBM4: ~1.7× per stack)<br>`;
         h += `&nbsp;&nbsp;B. ✅ Reduce precision (${r.prec}→FP4): 2× effective BW<br>`;
         h += `&nbsp;&nbsp;C. ❌ More cores won't help (memory-limited)<br>`;
     } else if(constraints[0].name === 'Compute') {
@@ -1586,15 +1644,19 @@ function updateTCOPanel() {
     h += `</div>`;
 
     // Cloud comparison
-    const cloudHourly = 98.32; // p5.48xlarge
+    // AWS p5.48xlarge (8× H100) on-demand ≈ $55/hr after the June 2025 price cut
+    // (was $98.32). Scaled per GPU so it compares like for like with gpuCount.
+    const cloudHourly = 55.04 / 8 * r.gpuCount;
     const cloudTCO = cloudHourly * 8760 * r.years;
     const savings = cloudTCO - r.totalTCO;
-    const paybackDays = r.totalCapex / (cloudHourly * 24);
+    const onPremOpexPerDay = (r.totalPowerCost + r.maintenanceCost) / (r.years * 365);
+    const dailyDelta = cloudHourly * 24 - onPremOpexPerDay;
+    const paybackDays = dailyDelta > 0 ? r.totalCapex / dailyDelta : Infinity;
     h += `<div style="margin-top:6px;padding:6px;background:rgba(34,197,94,.08);border:1px solid rgba(34,197,94,.2);border-radius:6px;font-size:9px;font-family:'JetBrains Mono',monospace;">
-    <b>vs AWS p5.48xlarge ($${cloudHourly}/hr):</b><br>
+    <b>vs ${r.gpuCount}× H100 on AWS p5 on-demand (~$${(55.04/8).toFixed(2)}/GPU-hr, $${cloudHourly.toFixed(2)}/hr; check current pricing):</b><br>
     Cloud ${r.years}yr: $${formatNum(cloudTCO)}<br>
     <b style="color:#22c55e;">Savings: $${formatNum(savings)} (${((savings/cloudTCO)*100).toFixed(0)}%)</b><br>
-    Payback: ${paybackDays.toFixed(0)} days</div>`;
+    Payback: ${isFinite(paybackDays) ? paybackDays.toFixed(0) + ' days' : 'never (cloud is cheaper to run)'}</div>`;
 
     $('panel-tco').innerHTML = h;
 }
@@ -2146,7 +2208,7 @@ function renderBreakEvenChart() {
     const cv = document.getElementById('breakEvenChart');
     if(!cv) return;
     
-    const cloudHourly = 98.32;
+    const cloudHourly = 55.04 / 8 * r.gpuCount; // p5.48xlarge on-demand, per GPU, post June-2025
     const cloudPerMonth = cloudHourly * 24 * 30;
     const onPremCapEx = r.totalCapex;
     const onPremOpExPerMonth = r.totalPowerCost / (r.years * 12) + r.maintenanceCost / (r.years * 12);
@@ -2177,7 +2239,7 @@ function renderBreakEvenChart() {
         data: {
             labels: months,
             datasets: [
-                {label:'Cloud (AWS p5.48xlarge)', data:cloudCosts, borderColor:'#ef4444', backgroundColor:'rgba(239,68,68,.08)', borderWidth:2, fill:true, pointRadius:0},
+                {label:'Cloud (AWS p5 on-demand, per GPU)', data:cloudCosts, borderColor:'#ef4444', backgroundColor:'rgba(239,68,68,.08)', borderWidth:2, fill:true, pointRadius:0},
                 {label:'On-Premise (Your Config)', data:onPremCosts, borderColor:'#3b82f6', backgroundColor:'rgba(59,130,246,.08)', borderWidth:2, fill:true, pointRadius:0}
             ]
         },
